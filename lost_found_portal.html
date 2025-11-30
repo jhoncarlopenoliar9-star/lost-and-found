@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost & Found Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    form {
+      margin-bottom: 30px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      background: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background: #ecf0f1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lost & Found Portal</h1>
+    <p>Report and track lost or found items easily</p>
+  </header>
+
+  <div class="container">
+    <h2>Submit a Report</h2>
+    <form id="reportForm">
+      <select id="type">
+        <option value="Lost">Lost Item</option>
+        <option value="Found">Found Item</option>
+      </select>
+      <input type="text" id="itemName" placeholder="Item Name" required />
+      <textarea id="description" placeholder="Description" required></textarea>
+      <input type="text" id="location" placeholder="Location" required />
+      <input type="text" id="contact" placeholder="Your Contact Info" required />
+      <button type="submit">Submit Report</button>
+    </form>
+
+    <h2>Recorded Reports</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Item</th>
+          <th>Description</th>
+          <th>Location</th>
+          <th>Contact</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('reportForm');
+    const table = document.getElementById('reportTable');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const type = document.getElementById('type').value;
+      const item = document.getElementById('itemName').value;
+      const desc = document.getElementById('description').value;
+      const loc = document.getElementById('location').value;
+      const contact = document.getElementById('contact').value;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${type}</td>
+        <td>${item}</td>
+        <td>${desc}</td>
+        <td>${loc}</td>
+        <td>${contact}</td>
+      `;
+
+      table.appendChild(row);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
